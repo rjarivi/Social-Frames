@@ -1,4 +1,4 @@
-import { query, mutation } from "./_generated/server";
+import { query, mutation, internalQuery, internalMutation } from "./_generated/server";
 import { v } from "convex/values";
 
 // Helper to check if string is a storage ID
@@ -58,7 +58,7 @@ export const submitBrand = mutation({
 });
 
 // 4. Get PENDING brands (Admin only)
-export const getPendingBrands = query({
+export const getPendingBrands = internalQuery({
     args: {},
     handler: async (ctx) => {
         const brands = await ctx.db
@@ -83,7 +83,7 @@ export const getPendingBrands = query({
 });
 
 // 5. Approve a brand
-export const approveBrand = mutation({
+export const approveBrand = internalMutation({
     args: { id: v.id("brands") },
     handler: async (ctx, args) => {
         await ctx.db.patch(args.id, { status: "approved" });
@@ -91,7 +91,7 @@ export const approveBrand = mutation({
 });
 
 // 6. Delete a brand (Reject)
-export const deleteBrand = mutation({
+export const deleteBrand = internalMutation({
     args: { id: v.id("brands") },
     handler: async (ctx, args) => {
         // Optional: Delete files from storage to save space?

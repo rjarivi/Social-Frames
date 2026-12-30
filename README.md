@@ -56,3 +56,7 @@ If you're not a developer, simply fill out our request form with your details an
 ### Asset Requirements
 *   **Logos**: High-quality PNG or SVG (Transparent background).
 *   **Frames**: 1080x1080 PNG with transparency in the center for the user's photo.
+
+## Moderating submissions (Convex operators only)
+
+Use the Convex dashboard for the correct deployment, open Functions, and run `brands:getPendingBrands` to review pending submissions. Authorized operators can run `brands:approveBrand` or `brands:deleteBrand` with the selected brand ID. These functions are internal, so public clients cannot invoke them. The public gallery and submission form remain available.
